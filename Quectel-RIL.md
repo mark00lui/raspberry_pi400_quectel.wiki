@@ -91,37 +91,6 @@ index 781db78..778e27d 100644
        </interface>
      </hal>
 ```
-### IRadio 1.5 manifest.xml
-```
-   <hal format="hidl">
-       <name>android.hardware.radio</name>
-       <transport>hwbinder</transport>
-       <version>1.4</version>
-       <interface>
-            <name>IRadio</name>
-            <instance>slot1</instance>
-            <instance>slot2</instance>
-       </interface>
-       <fqname>@1.2::ISap/slot1</fqname>
-       <fqname>@1.2::ISap/slot2</fqname>
-    </hal>
-    <hal format="hidl">
-       <name>android.hardware.radio.config</name>
-       <transport>hwbinder</transport>
-       <version>1.1</version>
-       <interface>
-           <name>IRadioConfig</name>
-           <instance>default</instance>
-      </interface>
-    </hal>
-    <hal format="hidl">
-        <name>android.hardware.secure_element</name>
-        <transport>hwbinder</transport>
-        <fqname>@1.2::ISecureElement/SIM1</fqname>
-        <fqname>@1.2::ISecureElement/SIM2</fqname>
-    </hal>
-
-```
 ### enable voice in device overlay
 ```
 --- a/overlay/frameworks/base/core/res/res/values/config.xml
