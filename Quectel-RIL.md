@@ -18,7 +18,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.rat_on=combine
 ```
 * set iRadio interface in manifest.xml
-1.4
+### 1.4
 ```
     <hal format="hidl">
         <name>android.hardware.radio</name>
@@ -42,6 +42,34 @@ PRODUCT_PROPERTY_OVERRIDES += \
        </interface>
      </hal>
 ```
-1.5
+### 1.5
 ```
+   <hal format="hidl">
+       <name>android.hardware.radio</name>
+       <transport>hwbinder</transport>
+       <version>1.4</version>
+       <interface>
+            <name>IRadio</name>
+            <instance>slot1</instance>
+            <instance>slot2</instance>
+       </interface>
+       <fqname>@1.2::ISap/slot1</fqname>
+       <fqname>@1.2::ISap/slot2</fqname>
+    </hal>
+    <hal format="hidl">
+       <name>android.hardware.radio.config</name>
+       <transport>hwbinder</transport>
+       <version>1.1</version>
+       <interface>
+           <name>IRadioConfig</name>
+           <instance>default</instance>
+      </interface>
+    </hal>
+    <hal format="hidl">
+        <name>android.hardware.secure_element</name>
+        <transport>hwbinder</transport>
+        <fqname>@1.2::ISecureElement/SIM1</fqname>
+        <fqname>@1.2::ISecureElement/SIM2</fqname>
+    </hal>
+
 ```
