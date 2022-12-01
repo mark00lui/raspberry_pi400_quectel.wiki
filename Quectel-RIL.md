@@ -18,7 +18,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.rat_on=combine
 ```
 *alt way to set lib hardcode
-### hardcode in rild
+### (option) hardcode in rild
 ```
 diff --git a/rild/rild.c b/rild/rild.c
 index 781db78..778e27d 100644
