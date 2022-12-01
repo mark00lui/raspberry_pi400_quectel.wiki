@@ -3,7 +3,4 @@
 1.b  integrate in AOSP
 * place Quectel driver in ${AOSP}/hardware/ril/quectel/
 * delete libril/Android.mk  ( because we need to use Quectel libril )
-* modify rild/Android.mk
-```
-
-```
+* don't define ENABLE_VENDOR_RIL_SERVICE
