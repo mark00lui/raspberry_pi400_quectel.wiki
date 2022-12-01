@@ -5,6 +5,7 @@
 * delete libril/Android.mk  ( because we need to use Quectel libril )
 * don't define ENABLE_VENDOR_RIL_SERVICE
 * set property in device mk
+### set property in device.mk
 ```
 PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.apm_sim_not_pwdn=1 \
@@ -18,7 +19,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.vendor.radio.rat_on=combine
 ```
 * set iRadio interface in manifest.xml
-### 1.4
+### IRadio 1.4 manifest.xml
 ```
     <hal format="hidl">
         <name>android.hardware.radio</name>
@@ -42,7 +43,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
        </interface>
      </hal>
 ```
-### 1.5
+### IRadio 1.5 manifest.xml
 ```
    <hal format="hidl">
        <name>android.hardware.radio</name>
