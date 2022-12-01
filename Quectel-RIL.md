@@ -17,6 +17,55 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.radio.multisim.config=ssss
     persist.vendor.radio.rat_on=combine
 ```
+*alt way to set lib hardcode
+### hardcode in rild
+```
+diff --git a/rild/rild.c b/rild/rild.c
+index 781db78..778e27d 100644
+--- a/rild/rild.c
++++ b/rild/rild.c
+@@ -114,7 +114,7 @@ int main(int argc, char **argv) {
+     // functions returned by ril init function in vendor ril
+     const RIL_RadioFunctions *funcs;
+     // lib path from rild.libpath property (if it's read)
+-    char libPath[PROPERTY_VALUE_MAX];
++    char libPath[PROPERTY_VALUE_MAX] = "vendor/lib64/libreference-ril-quectel.so";
+     // flat to indicate if -- parameters are present
+     unsigned char hasLibArgs = 0;
+
+@@ -162,8 +167,10 @@ int main(int argc, char **argv) {
+             rilLibPath = libPath;
+         }
+     }
++#endif
+
+-    dlHandle = dlopen(rilLibPath, RTLD_NOW);
++    //dlHandle = dlopen(rilLibPath, RTLD_NOW);
++    dlHandle = dlopen(libPath, RTLD_NOW);
+
+     if (dlHandle == NULL) {
+         RLOGE("dlopen failed: %s", dlerror());
+@@ -197,9 +204,9 @@ int main(int argc, char **argv) {
+         argc = argc -i + 1;
+     } else {
+         static char * newArgv[MAX_LIB_ARGS];
+-        static char args[PROPERTY_VALUE_MAX];
++        static char args[PROPERTY_VALUE_MAX] = "-d /dev/ttyUSB2";
+         rilArgv = newArgv;
+-        property_get(LIB_ARGS_PROPERTY, args, "");
++        //property_get(LIB_ARGS_PROPERTY, args, "");
+         argc = make_argv(args, rilArgv);
+
+@@ -226,7 +233,7 @@ int main(int argc, char **argv) {
+
+     rilc_thread_pool();
+
+-done:
++//done:
+     RLOGD("RIL_Init starting sleep loop");
+     while (true) {
+         sleep(UINT32_MAX);
+```
 * set iRadio interface in manifest.xml
 ### IRadio 1.4 manifest.xml
 ```
