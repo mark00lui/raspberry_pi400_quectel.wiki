@@ -99,7 +99,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
          <item>"ethernet,9,9,2,-1,true"</item>
      </string-array>
 ```
-### device uevent.rc add raw_ip permission
+### raw_ip permission in uevent.rc
 ```
 /sys/class/net/wwan0/qmi/raw_ip 0660 system system
 ```
