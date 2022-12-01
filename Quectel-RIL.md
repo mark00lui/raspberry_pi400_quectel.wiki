@@ -73,7 +73,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
     </hal>
 
 ```
-### enable voice in device overlay ( overlay/frameworks/base/core/res/res/values/config.xml )
+### enable voice in device overlay
 ```
 --- a/overlay/frameworks/base/core/res/res/values/config.xml
 +++ b/overlay/frameworks/base/core/res/res/values/config.xml
